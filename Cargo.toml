@@ -27,8 +27,7 @@ clap = "4"
 config = "0.15.19"
 eddsa-babyjubjub = { package = "taceo-eddsa-babyjubjub", version = "^0.6.0" }
 eyre = { version = "0.6" }
-humantime = "2"
-humantime-serde = "1"
+jiff = { version = "1", default-features = false, features = ["std"] }
 nargo = { git = "https://github.com/noir-lang/noir.git", rev = "v1.0.0" }
 nodes-common = { package = "taceo-nodes-common", version = "0.10" }
 nodes-observability = { package = "taceo-nodes-observability", version = "0.1" }
