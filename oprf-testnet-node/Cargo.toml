@@ -13,8 +13,7 @@ publish.workspace = true
 axum = { workspace = true }
 config.workspace = true
 eyre.workspace = true
-humantime = { workspace = true }
-humantime-serde = { workspace = true }
+jiff = { workspace = true, features = ["serde"] }
 nodes-common = { workspace = true, features = ["postgres"] }
 nodes-observability = { workspace = true }
 oprf-testnet-authentication = { package = "taceo-oprf-testnet-authentication", path = "../oprf-testnet-authentication", version = "0.1" }
