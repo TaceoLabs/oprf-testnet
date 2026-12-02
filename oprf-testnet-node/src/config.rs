@@ -7,7 +7,9 @@ use eyre::Context;
 use nodes_common::postgres::PostgresConfig;
 use secrecy::SecretString;
 use serde::Deserialize;
-use taceo_oprf::service::config::OprfNodeServiceConfig;
+use taceo_oprf::service::{
+    config::OprfNodeServiceConfig, secret_manager::postgres::StorageReadConfig,
+};
 
 /// The configuration for the OPRF node.
 ///
@@ -35,6 +37,10 @@ pub struct TestNetNodeConfig {
     /// The postgres config for the secret-manager
     #[serde(rename = "postgres")]
     pub postgres_config: PostgresConfig,
+
+    /// The storage formats the node reads shares in, and what it needs to read `envelopeV1`.
+    #[serde(rename = "storage", default)]
+    pub storage_config: StorageReadConfig,
 }
 
 /// Loads the OPRF testnet node configuration from environment variables.
@@ -42,6 +48,8 @@ pub fn load_oprf_testnet_config() -> eyre::Result<TestNetNodeConfig> {
     let cfg = Config::builder().add_source(
         Environment::with_prefix("OPRF_NODE")
             .separator("__")
+            .list_separator(",")
+            .with_list_parse_key("storage.allowed_storage_formats")
             .try_parsing(true),
     );
 

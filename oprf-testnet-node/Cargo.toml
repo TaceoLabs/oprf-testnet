@@ -15,7 +15,7 @@ config.workspace = true
 eyre.workspace = true
 jiff = { workspace = true, features = ["serde"] }
 nodes-common = { workspace = true, features = ["postgres"] }
-nodes-observability = { workspace = true }
+telemetry-batteries = { workspace = true, features = ["metrics-statsd"] }
 oprf-testnet-authentication = { package = "taceo-oprf-testnet-authentication", path = "../oprf-testnet-authentication", version = "0.1" }
 rustls = { workspace = true }
 secrecy = { workspace = true, features = ["serde"] }
