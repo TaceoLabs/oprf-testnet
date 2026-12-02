@@ -62,7 +62,7 @@ pub struct OprfClientConfig {
 
 #[tokio::main]
 async fn main() -> eyre::Result<()> {
-    nodes_observability::install_tracing("info");
+    let _guard = telemetry_batteries::init()?;
     rustls::crypto::aws_lc_rs::default_provider()
         .install_default()
         .expect("can install");

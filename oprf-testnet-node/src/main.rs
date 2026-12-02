@@ -15,8 +15,7 @@ async fn main() -> eyre::Result<ExitCode> {
     rustls::crypto::aws_lc_rs::default_provider()
         .install_default()
         .expect("can install");
-    let tracing_config = nodes_observability::TracingConfig::try_from_env()?;
-    let _tracing_handle = nodes_observability::initialize_tracing(&tracing_config)?;
+    let _guard = telemetry_batteries::init()?;
     taceo_oprf::service::metrics::describe_metrics();
 
     tracing::info!("{}", nodes_common::version_info!());
@@ -25,7 +24,7 @@ async fn main() -> eyre::Result<ExitCode> {
 
     // Load the AWS secret manager.
     let secret_manager = Arc::new(
-        PostgresSecretManager::init(&config.postgres_config)
+        PostgresSecretManager::init(&config.postgres_config, &config.storage_config)
             .await
             .context("while starting postgres secret-manager")?,
     );
